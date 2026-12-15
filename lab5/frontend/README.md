@@ -19,3 +19,12 @@
    In styles can be added into html files className because class is a predefined keyword in react.
 
    when js function returns directly html contents, called component, 
+
+# REACT COMPONENTS-
+- any web app is build by different components.
+- It is special type of js function that must return html components.
+- It may call user defined html tags.
+- It must be called inside angle =>.
+- must be closed </>.
+- The first char must be capital letter.
+
