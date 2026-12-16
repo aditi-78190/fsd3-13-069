@@ -1,33 +1,32 @@
-let mProducts = [];
-
-const fetchProducts = async () => {
-  const resp = await fetch("https://dummyjson.com/products");
-  if (!resp.ok) throw new Error("Unable to fetch products");
-  const data = await resp.json();
-  // mProducts = data.products;
-  // console.log(data.products);
-  console.log(data.products);
-  return data.products;
-};
+import { useEffect, useState } from "react";
+import Product from "./Product";
 
 const ProductList = () => {
   const [mProducts, setMProducts] = useState([]);
 
-  const handleClick = async () => {
-    const p = await fetchProducts();
-    setMProducts(p);
-  };
-  return(
-    <>
-      <button
-        onClick={fetchProducts}
-        className="cursor-pointer rounded-lg bg-blue-500 px-5 py-2.5 font-medium text-white shadow-sm transition hover:bg-blue-600 focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:outline-none active:bg-blue-700"
-      >
-        Load Products
-      </button>
-      <h1>product name:{mProducts[0]?.title}</h1>
-    </>
-  
+  useEffect(() => {
+    const fetchProducts = async () => {
+      const resp = await fetch("https://dummyjson.com/products");
+      if (!resp.ok) throw new Error("Unable to fetch products");
+      const data = await resp.json();
+      setMProducts(data.products);
+    };
+    fetchProducts();
+  }, []);
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <h1 className="mb-6 text-2xl font-bold tracking-tight text-gray-900">
+        Products Found : {mProducts.length}
+      </h1>
+
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {mProducts.map((item) => (
+          <Product key={item.id} {...item} />
+        ))}
+      </div>
+    </div>
   );
 };
+
 export default ProductList;
