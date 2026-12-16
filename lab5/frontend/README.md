@@ -28,3 +28,4 @@
 - must be closed </>.
 - The first char must be capital letter.
 
+Asynchronization
